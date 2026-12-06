@@ -13,5 +13,6 @@
 - [x] Configure motion.conf (spec §6.5)
 - [x] Address open questions from spec §9 (clip retention, Telegram file size, crash recovery messaging, /stream command)
 - [x] Add HomeKit integration
+- [x] Add inline keyboard buttons (/menu, state-aware)
 
 ## Remaining

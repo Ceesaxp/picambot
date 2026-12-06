@@ -17,7 +17,21 @@ Motion access uses Tailscale. The optional Apple Home switch uses the local netw
 | `/detect` | Enable motion detection alerts |
 | `/stopdetect` | Disable motion detection |
 | `/status` | Show current state and uptime |
+| `/menu` | Show the control buttons |
 | `/help` | List all commands |
+
+### Buttons
+
+`/menu`, `/status`, `/help`, and the confirmation after `/run`, `/stop`, `/detect` and `/stopdetect` attach an inline keyboard. It only shows actions valid in the current state:
+
+| State | Buttons |
+|-------|---------|
+| sleep | Run, Status |
+| monitoring | Snapshot, Record 10s / 30s / 60s, Detect, Stop, Status |
+| detecting | Snapshot, Stop detect, Stop, Status |
+| recording | Stop, Status |
+
+A button press behaves exactly like typing the command: the same allow-list check (on the user who pressed it) and the same state rules apply. Use `/record <N>` for other durations.
 
 ---
 

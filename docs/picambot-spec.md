@@ -101,7 +101,21 @@ Valid transitions:
 | `/detect` | Resumes detection via webcontrol; starts fsnotify watcher on `target_dir`. | ✅ Motion detection enabled. |
 | `/stopdetect` | Pauses detection; stops fsnotify watcher. | ✅ Motion detection disabled. |
 | `/status` | Returns current state, uptime, last event timestamps. | Status message (see §4.3). |
-| `/help` | Lists all commands with brief descriptions. | Formatted command list. |
+| `/menu` | Shows the inline control keyboard for the current state. | "Camera controls:" with buttons. |
+| `/help` | Lists all commands with brief descriptions. | Formatted command list, with buttons. |
+
+### 4.2.1 Inline Buttons
+
+`/menu`, `/status`, `/help` and the replies to `/run`, `/stop`, `/detect` and `/stopdetect` carry an inline keyboard limited to actions valid in the current state:
+
+| State | Buttons |
+|-------|---------|
+| `sleep` | Run, Status |
+| `monitoring` | Snapshot, Record 10s/30s/60s, Detect, Stop, Status |
+| `detecting` | Snapshot, Stop detect, Stop, Status |
+| `recording` | Stop, Status |
+
+Callback data is `cmd:<command> [args]` (≤ 64 bytes). A press is converted to a synthetic command message and sent through the normal dispatcher, so authorisation (`CallbackQuery.From.ID`), locking and state validation are shared with typed commands. Callbacks from unauthorised users or with unrecognised data are ignored. Each press sends a new message; the old keyboard is not edited.
 
 ### 4.3 /status Response Format
 

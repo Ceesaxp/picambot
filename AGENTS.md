@@ -9,7 +9,7 @@ picambot/
 ├── main.go            # Entry point: wires dependencies, starts bot
 ├── config.go          # LoadConfig() — env vars → Config struct
 ├── internal/
-│   ├── bot/           # Telegram polling, command dispatch, auth
+│   ├── bot/           # Telegram polling, command dispatch, auth, inline buttons (menu.go)
 │   ├── state/         # FSM (4 states) + file-backed StateStore
 │   ├── motion/        # MotionClient interface + HTTP + systemctl wrapper
 │   ├── watcher/       # EventWatcher (fsnotify) for motion output dir
@@ -32,6 +32,7 @@ picambot/
 - **All I/O is behind interfaces** (`MotionClient`, `StateStore`, `EventWatcher`). Never accept concrete types in function signatures unless it's package-internal.
 - **State file is written atomically** via `.tmp` + `os.Rename`. Never write state.json directly.
 - **Auth checks `From.ID`**, not `Chat.ID`. This is intentional — works in DMs and groups.
+- **Buttons reuse commands.** `menu.go` turns a callback press (`cmd:<command> [args]`) into a synthetic command message and calls `dispatch()`. Never add button-only logic; add or change the command instead.
 - **`/record N` runs in a goroutine** with a context cancel stored in `Bot.recordCancel`. `/stop` cancels it.
 - **ChatID is persisted** in state.json so motion alerts work immediately after restart.
 
