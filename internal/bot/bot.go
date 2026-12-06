@@ -104,10 +104,12 @@ func (b *Bot) Run(ctx context.Context) error {
 			if !ok {
 				return fmt.Errorf("telegram update channel closed")
 			}
-			if update.Message == nil {
-				continue
+			switch {
+			case update.CallbackQuery != nil:
+				b.handleCallback(ctx, update.CallbackQuery)
+			case update.Message != nil:
+				b.dispatch(ctx, update.Message)
 			}
-			b.dispatch(ctx, update.Message)
 		}
 	}
 }
@@ -140,6 +142,8 @@ func (b *Bot) dispatch(ctx context.Context, msg *tgbotapi.Message) {
 		b.handleStopDetect(ctx, msg)
 	case "status":
 		b.handleStatus(ctx, msg)
+	case "menu":
+		b.handleMenu(ctx, msg)
 	case "help", "":
 		b.handleHelp(ctx, msg)
 	default:
