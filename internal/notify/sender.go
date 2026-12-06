@@ -66,3 +66,15 @@ func (s *Sender) SendVideo(_ context.Context, path, caption string) error {
 	_, err := s.bot.Send(video)
 	return err
 }
+
+// SendTextWithKeyboard sends a text message with an inline keyboard attached.
+func (s *Sender) SendTextWithKeyboard(_ context.Context, text string, kb tgbotapi.InlineKeyboardMarkup) error {
+	id := s.ChatID()
+	if id == 0 {
+		return fmt.Errorf("notify: no chat ID set")
+	}
+	msg := tgbotapi.NewMessage(id, text)
+	msg.ReplyMarkup = kb
+	_, err := s.bot.Send(msg)
+	return err
+}

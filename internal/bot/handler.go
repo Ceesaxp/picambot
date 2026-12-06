@@ -23,7 +23,7 @@ func (b *Bot) handleStart(ctx context.Context, msg *tgbotapi.Message) {
 		b.reply(ctx, "❌ Cannot start camera: "+err.Error())
 		return
 	}
-	b.reply(ctx, "✅ Camera online. Ready for commands.")
+	b.replyMenu(ctx, "✅ Camera online. Ready for commands.")
 }
 
 func (b *Bot) handleStop(ctx context.Context, msg *tgbotapi.Message) {
@@ -35,7 +35,7 @@ func (b *Bot) handleStop(ctx context.Context, msg *tgbotapi.Message) {
 		b.reply(ctx, "❌ Cannot stop camera: "+err.Error())
 		return
 	}
-	b.reply(ctx, "✅ Camera offline. System sleeping.")
+	b.replyMenu(ctx, "✅ Camera offline. System sleeping.")
 }
 
 func (b *Bot) handleSnapshot(ctx context.Context, msg *tgbotapi.Message) {
@@ -137,7 +137,7 @@ func (b *Bot) handleDetect(ctx context.Context, msg *tgbotapi.Message) {
 		b.reply(ctx, "❌ Cannot enable detection: "+err.Error())
 		return
 	}
-	b.reply(ctx, "✅ Motion detection enabled.")
+	b.replyMenu(ctx, "✅ Motion detection enabled.")
 }
 
 func (b *Bot) handleStopDetect(ctx context.Context, msg *tgbotapi.Message) {
@@ -149,7 +149,7 @@ func (b *Bot) handleStopDetect(ctx context.Context, msg *tgbotapi.Message) {
 		b.reply(ctx, "❌ Cannot disable detection: "+err.Error())
 		return
 	}
-	b.reply(ctx, "✅ Motion detection disabled.")
+	b.replyMenu(ctx, "✅ Motion detection disabled.")
 }
 
 func (b *Bot) handleStatus(_ context.Context, _ *tgbotapi.Message) {
@@ -168,7 +168,7 @@ func (b *Bot) handleStatus(_ context.Context, _ *tgbotapi.Message) {
 
 	uptime := time.Since(b.startedAt).Round(time.Second)
 	text := fmt.Sprintf("%s State: %s\n⏱ Uptime: %s", icon, cur, formatDuration(uptime))
-	b.reply(context.Background(), text)
+	b.replyMenu(context.Background(), text)
 }
 
 func (b *Bot) handleHelp(_ context.Context, _ *tgbotapi.Message) {
@@ -179,8 +179,9 @@ func (b *Bot) handleHelp(_ context.Context, _ *tgbotapi.Message) {
 /detect — Enable motion detection
 /stopdetect — Disable motion detection
 /status — Show current state
+/menu — Show control buttons
 /help — This message`
-	b.reply(context.Background(), text)
+	b.replyMenu(context.Background(), text)
 }
 
 func (b *Bot) reply(ctx context.Context, text string) {
